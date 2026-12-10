@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عالم حنين ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #120d1d;
+      --bg-2: #241536;
+      --bg-3: #3b1f4a;
+      --card: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.18);
+      --text: #fdf7ff;
+      --muted: #e2cde9;
+      --rose: #ff9ec4;
+      --gold: #ffd38a;
+      --lavender: #c7a6ff;
+      --mint: #9ef0d8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background: radial-gradient(circle at 15% 15%, #4a235a 0%, transparent 45%),
+                  radial-gradient(circle at 85% 20%, #2b3a67 0%, transparent 45%),
+                  linear-gradient(155deg, var(--bg-1), var(--bg-2), var(--bg-3));
+      overflow-x: hidden;
+      position: relative;
+      padding-bottom: 90px;
+    }
+
+    /* نجوم متلألئة في الخلفية */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      opacity: 0.7;
+      animation: twinkle var(--d, 4s) ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.3); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 18px;
+    }
+
+    /* شريط الموسيقى العلوي */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      padding: 12px 18px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .music-btn {
+      border: none;
+      cursor: pointer;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      color: #1c1028;
+      background: linear-gradient(135deg, var(--gold), var(--rose));
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .music-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(255, 158, 196, 0.35); }
+
+    /* الترويسة */
+    .hero {
+      text-align: center;
+      padding: 26px 16px 20px;
+    }
+    .hero h1 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2.3rem, 6vw, 3.8rem);
+      background: linear-gradient(90deg, #fff, var(--gold), var(--rose), var(--lavender));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 8px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 620px;
+      margin: 0 auto 22px;
+      line-height: 1.8;
+    }
+
+    /* عداد الميلاد */
+    .countdown-box {
+      background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255, 211, 138, 0.35);
+      border-radius: 26px;
+      padding: 22px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+      margin-bottom: 26px;
+      text-align: center;
+    }
+    .countdown-title {
+      font-size: 1.05rem;
+      color: var(--gold);
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .time-card {
+      background: rgba(18, 13, 29, 0.55);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      padding: 14px 8px;
+    }
+    .time-num {
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .time-label {
+      font-size: 0.88rem;
+      color: var(--rose);
+      margin-top: 4px;
+    }
+
+    /* التنقل بين الصفحات */
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .nav-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      padding: 11px 18px;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .nav-btn:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .nav-btn.active {
+      background: linear-gradient(135deg, rgba(255,158,196,0.28), rgba(199,166,255,0.28));
+      border-color: var(--gold);
+      box-shadow: 0 0 24px rgba(255, 211, 138, 0.2);
+    }
+
+    /* الأقسام / الصفحات */
+    .page { display: none; animation: fadeIn 0.45s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      border-radius: 26px;
+      padding: 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+    }
+    .card h2 {
+      font-family: 'Amiri', serif;
+      font-size: 1.9rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .card p {
+      line-height: 2;
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+
+    .quote-box {
+      border-right: 4px solid var(--rose);
+      background: rgba(255, 158, 196, 0.08);
+      padding: 16px 20px;
+      border-radius: 14px;
+      font-family: 'Amiri', serif;
+      font-size: 1.35rem;
+      color: #fff;
+      margin: 16px 0;
+    }
+
+    /* اختيارات تفاعلية */
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .choice-btn {
+      text-align: right;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 18px;
+      padding: 16px;
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+    .choice-btn:hover {
+      background: rgba(255, 211, 138, 0.14);
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+    .choice-btn strong { display: block; color: var(--gold); font-size: 1.08rem; margin-bottom: 4px; }
+    .choice-btn span { color: var(--muted); font-size: 0.93rem; }
+
+    .result-box {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(158, 240, 216, 0.1);
+      border: 1px solid rgba(158, 240, 216, 0.35);
+      color: #eafff8;
+      line-height: 1.9;
+      min-height: 64px;
+    }
+
+    /* ألعاب بسيطة */
+    .game-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .game-arena {
+      position: relative;
+      height: 300px;
+      border-radius: 22px;
+      background: radial-gradient(circle at center, rgba(199,166,255,0.16), rgba(14,9,24,0.75));
+      border: 1px solid rgba(255,255,255,0.16);
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    .target-star {
+      position: absolute;
+      font-size: 2.2rem;
+      cursor: pointer;
+      user-select: none;
+      filter: drop-shadow(0 0 12px rgba(255, 211, 138, 0.8));
+      transition: transform 0.15s ease;
+    }
+    .target-star:hover { transform: scale(1.25); }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .mem-card {
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-size: 1.8rem;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .mem-card.revealed, .mem-card.matched {
+      background: linear-gradient(135deg, rgba(255,158,196,0.35), rgba(255,211,138,0.35));
+      border-color: var(--gold);
+    }
+
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .action-btn {
+      background: linear-gradient(135deg, var(--rose), var(--lavender));
+      color: #190d24;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 26px;
+    }
+
+    @media (max-width: 600px) {
+      .countdown-grid { grid-template-columns: repeat(2, 1fr); }
+      .memory-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">✨ سجلّ حنين السحري</div>
+      <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵 تشغيل الموسيقى الهادئة</button>
+    </div>
+
+    <header class="hero">
+      <h1>إلى حنين.. نور البيت وسره</h1>
+      <p>
+        صفحة خيالية صُنعت خصيصًا لك؛ فيها شكر من القلب، ومزاح خفيف، وألعاب تروّق بالك،
+        وعدّاد يترقب لحظتك الأجمل في <strong>29 ديسمبر</strong>.
+      </p>
+    </header>
+
+    <section class="countdown-box">
+      <div class="countdown-title" id="countdownHeading">⏳ العد التنازلي ليوم ميلاد حنين (12/29)</div>
+      <div class="countdown-grid">
+        <div class="time-card"><div class="time-num" id="days">--</div><div class="time-label">أيام</div></div>
+        <div class="time-card"><div class="time-num" id="hours">--</div><div class="time-label">ساعات</div></div>
+        <div class="time-card"><div class="time-num" id="minutes">--</div><div class="time-label">دقائق</div></div>
+        <div class="time-card"><div class="time-num" id="seconds">--</div><div class="time-label">ثوانٍ</div></div>
+      </div>
+    </section>
+
+    <nav class="nav">
+      <button class="nav-btn active" onclick="showPage('thanks', this)">💌 شكر ومزاح</button>
+      <button class="nav-btn" onclick="showPage('birthday', this)">🎂 رسالة الميلاد</button>
+      <button class="nav-btn" onclick="showPage('choices', this)">🧭 اختيارات حنين</button>
+      <button class="nav-btn" onclick="showPage('games', this)">🎮 ألعاب هادئة</button>
+    </nav>
+
+    <!-- صفحة 1: شكر ومزاح -->
+    <section class="page active" id="page-thanks">
+      <div class="card">
+        <h2>شكرًا لأنكِ «حنين»</h2>
+        <p>
+          شكرًا على كل مرة هونتِ فيها بكلمة، وعلى وقفاتك اللي تجي في وقتها بدون ما أطلب،
+          وعلى وجودك اللي يخلي البيت أهدأ وأجمل وأقرب للقلب.
+        </p>
+        <div class="quote-box">
+          «بعض الأخوات نعمة، وحنين نعمة بصوت ضحكة وقلب يطمن.»
+        </div>
+        <p>
+          <strong>مزاح خفيف على الطاير:</strong> طبعًا هذا الشكر لا يعني أنكِ بريئة من مصادرة الشاحن،
+          أو من جملة «أنا جاهزة بعد دقيقتين» اللي تمتد أحيانًا إلى موسم كامل! بس نغفر لكِ عشانكِ حنين. 😄
+        </p>
+        <button class="action-btn" onclick="randomJoke()">اضغطي لمزحة إضافية 😉</button>
+        <div class="result-box" id="jokeBox">جاهزة؟ اضغطي الزر فوق لتشوفي وش طلع لكِ من أرشيف المزاح.</div>
+      </div>
+    </section>
+
+    <!-- صفحة 2: رسالة الميلاد -->
+    <section class="page" id="page-birthday">
+      <div class="card">
+        <h2>إلى ميلادكِ في 29 ديسمبر 🕯️✨</h2>
+        <p>
+          كل عام وأنتِ بخير يا حنين، وكل عام وأيامكِ أخف وزنًا وأكثر نورًا.
+          أتمنى أن يكون عامكِ الجديد مليئًا بالأخبار اللي تدمع عيونكِ من فرحتها،
+          وبالصحبة الطيبة، وبالأحلام اللي تتحقق وحدة ورا الثانية.
+        </p>
+        <div class="quote-box">
+          «في 29/12 لا يبدأ ديسمبر بالرحيل وحده؛ بل يبدأ عامكِ الأجمل.»
+        </div>
+        <p>
+          خذي أمنية صغيرة الآن، واحتفظي بها في قلبكِ؛ فالسماء في ليالي الشتاء تسمع جيدًا.
+        </p>
+        <button class="action-btn" onclick="makeWish()">✨ أطلقي أمنية سحرية</button>
+        <div class="result-box" id="wishBox">اكتبي أمنيتكِ في خاطركِ ثم اضغطي الزر.</div>
+      </div>
+    </section>
+
+    <!-- صفحة 3: اختيارات -->
+    <section class="page" id="page-choices">
+      <div class="card">
+        <h2>اختاري مزاجكِ الآن</h2>
+        <p>كل اختيار هنا يفتح لكِ ركنًا صغيرًا يناسب لحظتكِ الحالية:</p>
+        <div class="choices">
+          <button class="choice-btn" onclick="pickMood('calm')">
+            <strong>🌙 ليلة هادئة</strong>
+            <span>كوب دافئ وراحة بال</span>
+          </button>
+          <button class="choice-btn" onclick="pickMood('laugh')">
+            <strong>😂 جرعة ضحك</strong>
+            <span>تغيير جو سريع</span>
+          </button>
+          <button class="choice-btn" onclick="pickMood('boost')">
+            <strong>🌟 دفعة معنوية</strong>
+            <span>تذكير بقوتكِ</span>
+          </button>
+          <button class="choice-btn" onclick="pickMood('secret')">
+            <strong>🎁 اعتراف أخوي</strong>
+            <span>سر صغير بيننا</span>
+          </button>
+        </div>
+        <div class="result-box" id="moodResult">اختاري أحد البطاقات أعلاه لتظهر رسالتكِ.</div>
+      </div>
+    </section>
+
+    <!-- صفحة 4: ألعاب بسيطة -->
+    <section class="page" id="page-games">
+      <div class="card">
+        <h2>ألعاب حنين الخفيفة</h2>
+        <div class="game-tabs">
+          <button class="nav-btn active" id="tab-catch" onclick="switchGame('catch')">⭐ صيد النجوم</button>
+          <button class="nav-btn" id="tab-memory" onclick="switchGame('memory')">🃏 ذاكرة اللطف</button>
+        </div>
+
+        <!-- لعبة 1 -->
+        <div id="game-catch">
+          <div class="hud">
+            <span>النقاط: <span id="score">0</span></span>
+            <span>الوقت: <span id="gameTime">20</span>ث</span>
+            <button class="action-btn" onclick="startCatchGame()">ابدئي الجولة</button>
+          </div>
+          <div class="game-arena" id="arena"></div>
+        </div>
+
+        <!-- لعبة 2 -->
+        <div id="game-memory" style="display:none;">
+          <div class="hud">
+            <span>طابقِ الرموز المتشابهة ✨</span>
+            <button class="action-btn" onclick="initMemory()">إعادة اللعب</button>
+          </div>
+          <div class="memory-grid" id="memoryGrid"></div>
+          <div class="result-box" id="memoryStatus" style="margin-top:14px;">افتحي بطاقتين للبدء.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">صُنعت بحب لأختي حنين • 12/29</div>
+  </div>
+
+  <script>
+    // 1. توليد النجوم
+    const starsEl = document.getElementById('stars');
+    for (let i = 0; i < 65; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 3 + 1;
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 100 + '%';
+      s.style.setProperty('--d', (Math.random() * 4 + 2.5) + 's');
+      s.style.animationDelay = (Math.random() * 4) + 's';
+      starsEl.appendChild(s);
+    }
+
+    // 2. التنقل بين الصفحات
+    function showPage(id, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('page-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // 3. العد التنازلي لتاريخ 12/29
+    function updateCountdown() {
+      const now = new Date();
+      let year = now.getFullYear();
+      let target = new Date(year, 11, 29, 0, 0, 0); // الشهر 11 = ديسمبر
+      if (now > target) {
+        target = new Date(year + 1, 11, 29, 0, 0, 0);
+      }
+      const diff = target - now;
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 4. مزاح وأمنيات واختيارات
+    const jokes = [
+      'أحلى شيء فيكِ إنكِ تعصبين لمدة دقيقتين ثم تنسين وتقولين: «وش كنا نقول؟» 😄',
+      'لو كان للكرم والروقان لقب، كان اسمه حنين.. بس لو كان للسرعة في الرد فالله يعيننا! 😂',
+      'شكرًا إنكِ دايمًا المستشارة الأولى، حتى لو نصيحتكِ تنتهي بـ: «سوّي اللي يريحكِ».'
+    ];
+    let jokeIdx = 0;
+    function randomJoke() {
+      document.getElementById('jokeBox').textContent = jokes[jokeIdx % jokes.length];
+      jokeIdx++;
+    }
+
+    const wishes = [
+      '✨ تم إرسال أمنيتكِ إلى سماء 29 ديسمبر؛ اللهم اجعلها واقعًا أجمل مما تخيلتِ.',
+      '🌸 أُمنية مقبولة بإذن الله: راحة بال دائمة، وضحكة ما تنقطع، وتوفيق يرافق خطواتكِ.'
+    ];
+    function makeWish() {
+      const box = document.getElementById('wishBox');
+      box.textContent = wishes[Math.floor(Math.random() * wishes.length)];
+    }
+
+    const moods = {
+      calm: '🌙 خذي نفسًا عميقًا.. لا شيء يستحق أن يسرق طمأنينتكِ اليوم. أنتِ في أمان.',
+      laugh: '😂 تذكير مهم: إذا ضاع شيء في البيت، أول مكان نبحث فيه هو عند حنين (بنية حسنة طبعًا).',
+      boost: '🌟 أنتِ أقوى مما تظنين، وأجمل أثرًا مما تتخيلين. لا تقللي من نفسكِ أبدًا.',
+      secret: '🎁 سر صغير: مهما كبرنا وتشاغلنا، ستبقين دايمًا الأخت الأقرب للقلب والمحلّى في كل حكاية.'
+    };
+    function pickMood(key) {
+      document.getElementById('moodResult').textContent = moods[key];
+    }
+
+    // 5. موسيقى هادئة (Web Audio API)
+    let audioCtx = null, musicTimer = null, isPlaying = false;
+    const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 392.00, 329.63];
+    let nIdx = 0;
+
+    function playSoftNote(freq) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 0.35);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.4);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 2.5);
+    }
+
+    function toggleMusic() {
+      const btn = document.getElementById('musicBtn');
+      if (!isPlaying) {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        isPlaying = true;
+        btn.textContent = '⏸️ إيقاف الموسيقى';
+        playSoftNote(notes[0]);
+        musicTimer = setInterval(() => {
+          nIdx = (nIdx + 1) % notes.length;
+          playSoftNote(notes[nIdx]);
+        }, 1600);
+      } else {
+        isPlaying = false;
+        clearInterval(musicTimer);
+        btn.textContent = '🎵 تشغيل الموسيقى الهادئة';
+      }
+    }
+
+    // 6. الألعاب
+    function switchGame(name) {
+      document.getElementById('game-catch').style.display = name === 'catch' ? 'block' : 'none';
+      document.getElementById('game-memory').style.display = name === 'memory' ? 'block' : 'none';
+      document.getElementById('tab-catch').classList.toggle('active', name === 'catch');
+      document.getElementById('tab-memory').classList.toggle('active', name === 'memory');
+    }
+
+    // لعبة صيد النجوم
+    let score = 0, timeLeft = 20, gameLoop = null, starSpawner = null;
+    function startCatchGame() {
+      clearInterval(gameLoop);
+      clearInterval(starSpawner);
+      score = 0; timeLeft = 20;
+      document.getElementById('score').textContent = score;
+      document.getElementById('gameTime').textContent = timeLeft;
+      const arena = document.getElementById('arena');
+      arena.innerHTML = '';
+
+      function spawnStar() {
+        const star = document.createElement('div');
+        star.className = 'target-star';
+        star.textContent = ['⭐', '✨', '💖', '🌙'][Math.floor(Math.random() * 4)];
+        star.style.left = Math.random() * 84 + '%';
+        star.style.top = Math.random() * 76 + '%';
+        star.onclick = () => {
+          score++;
+          document.getElementById('score').textContent = score;
+          star.remove();
+        };
+        arena.appendChild(star);
+        setTimeout(() => star.remove(), 1400);
+      }
+
+      spawnStar();
+      starSpawner = setInterval(spawnStar, 650);
+      gameLoop = setInterval(() => {
+        timeLeft--;
+        document.getElementById('gameTime').textContent = timeLeft;
+        if (timeLeft <= 0) {
+          clearInterval(gameLoop);
+          clearInterval(starSpawner);
+          arena.innerHTML = `<div style="height:100%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#ffd38a;">انتهت الجولة! جمعتِ ${score} نجمة لحنين ✨</div>`;
+        }
+      }, 1000);
+    }
+
+    // لعبة الذاكرة
+    const symbols = ['🎂', '🌸', '✨', '☕', '🌙', '💖'];
+    let flipped = [], matchedCount = 0, lockBoard = false;
+
+    function initMemory() {
+      const grid = document.getElementById('memoryGrid');
+      const deck = [...symbols, ...symbols].sort(() => Math.random() - 0.5);
+      grid.innerHTML = '';
+      flipped = []; matchedCount = 0; lockBoard = false;
+      document.getElementById('memoryStatus').textContent = 'افتحي بطاقتين للبدء.';
+
+      deck.forEach(sym => {
+        const btn = document.createElement('button');
+        btn.className = 'mem-card';
+        btn.dataset.sym = sym;
+        btn.textContent = '✦';
+        btn.onclick = () => {
+          if (lockBoard || btn.classList.contains('revealed') || btn.classList.contains('matched')) return;
+          btn.classList.add('revealed');
+          btn.textContent = sym;
+          flipped.push(btn);
+
+          if (flipped.length === 2) {
+            lockBoard = true;
+            const [a, b] = flipped;
+            if (a.dataset.sym === b.dataset.sym) {
+              a.classList.add('matched'); b.classList.add('matched');
+              matchedCount += 2;
+              flipped = []; lockBoard = false;
+              if (matchedCount === deck.length) {
+                document.getElementById('memoryStatus').textContent = 'مبروك يا حنين! أتممتِ الذاكرة بنجاح 🎉';
+              }
+            } else {
+              setTimeout(() => {
+                a.classList.remove('revealed'); b.classList.remove('revealed');
+                a.textContent = '✦'; b.textContent = '✦';
+                flipped = []; lockBoard = false;
+              }, 700);
+            }
+          }
+        };
+        grid.appendChild(btn);
+      });
+    }
+    initMemory();
+  </script>
+</body>
+</html>
